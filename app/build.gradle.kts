@@ -118,6 +118,10 @@ android {
 
     testOptions {
         unitTests.isReturnDefaultValues = true
+        unitTests.all {
+            it.systemProperty("user.language", "fr")
+            it.systemProperty("user.country", "FR")
+        }
     }
 
     compileOptions {
