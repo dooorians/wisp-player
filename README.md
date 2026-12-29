@@ -63,7 +63,7 @@ Recommendations, home rows, and mixes rely on third-party services. Many thanks 
 - [ReccoBeats](https://reccobeats.com) - 30-second preview audio analysis (energy, acousticness, mood, tempo)
 - [MusicBrainz](https://musicbrainz.org) - artist and album identity
 - [Deezer](https://www.deezer.com) - cover art, discographies, genre charts, and 30-second previews
-- [Last.fm](https://www.last.fm) - tags and similar artists
+- [ListenBrainz](https://listenbrainz.org) - tags and similar artists
 
 ## Privacy
 
