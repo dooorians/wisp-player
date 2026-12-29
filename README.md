@@ -4,7 +4,7 @@ Lecteur de musique pour Android (Kotlin, Jetpack Compose, Media3) : ta biblioth�
 
 ## Sources de données
 
-Les recommandations, les rangées de l'accueil et les ambiances (Chill, Ça bouge !) s'appuient sur des services tiers. Merci à eux :
+Les recommandations, les rangées de l'accueil et les mixes s'appuient sur des services tiers. Merci à eux :
 
 - [ReccoBeats](https://reccobeats.com) — analyse audio d'un extrait de 30 secondes (énergie, acousticité, humeur, tempo)
 - [MusicBrainz](https://musicbrainz.org) — identité des artistes et des albums
