@@ -34,16 +34,20 @@
 
 ## Highlights
 
-- **Local & online playback** - Combine your local music library with online sources in a single player.
-- **Real Liquid Glass UI** - Refractive glass surfaces, dynamic artwork-based theming, and smooth animations.
+- **Local & online playback** - Combine your local library with YouTube Music, JioSaavn, and BitChord-compatible addons in one player, with offline downloads and selectable audio quality.
+- **Real Liquid Glass UI** - Refractive glass surfaces, dynamic artwork-based theming, and fluid animations.
+- **Automix & Smart Shuffle** - On-device tempo, beat-grid, and vocal-aware transitions, plus smooth skip and silence trimming.
+- **Synced lyrics** - Time-synced lyrics with smooth auto-scroll and tap-to-seek.
+- **Native DSP & Equalizer** - Built-in equalizer profiles, ReplayGain / loudness normalization, limiter, and gapless playback.
 - **On-device recommendations** - Personalized home rows and mixes calculated directly on your device from what you listen to.
-- **Library & stats** - Browse by playlists, artists, albums, songs, and genres, and view built-in listening stats.
+- **Library, stats & scrobbling** - Browse by playlists, artists, albums, songs, and genres, track detailed listening stats, and scrobble to Last.fm and ListenBrainz.
+- **Backup & bilingual UI** - Full local backup/restore for playlists and settings, home screen widget, and built-in English & French support.
 
 ## Data Sources
 
 Recommendations, home rows, and mixes rely on third-party services. Many thanks to them:
 
-- [ReccoBeats](URL_RECCOBEATS) - 30-second preview audio analysis (energy, acousticness, mood, tempo)
+- [ReccoBeats](https://reccobeats.com) - 30-second preview audio analysis (energy, acousticness, mood, tempo)
 - [MusicBrainz](https://musicbrainz.org) - artist and album identity
 - [Deezer](https://www.deezer.com) - cover art, discographies, genre charts, and 30-second previews
 - [Last.fm](https://www.last.fm) - tags and similar artists
@@ -54,4 +58,4 @@ Your taste profile, listening history, and metrics stay on your device. Only art
 
 ## License
 
-Wisp is free software licensed under the [GNU GPL version 3](https://www.gnu.org/licenses/gpl-3.0.html), provided without any warranty. It reuses code from [BitChord](URL_BITCHORD) and other projects - see [NOTICE.md](NOTICE.md).
+Wisp is free software licensed under the [GNU GPL version 3](https://www.gnu.org/licenses/gpl-3.0.html), provided without any warranty. It reuses code from [BitChord](https://github.com/kushagrasinghx/BitChord) and other projects - see [NOTICE.md](NOTICE.md).
