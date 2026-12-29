@@ -43,6 +43,19 @@
 - **Library, stats & scrobbling** - Browse by playlists, artists, albums, songs, and genres, track detailed listening stats, and scrobble to Last.fm and ListenBrainz.
 - **Backup & bilingual UI** - Full local backup/restore for playlists and settings, home screen widget, and built-in English & French support.
 
+## Known Issues & Work in Progress
+
+Wisp is actively being improved. Things currently being worked on include:
+
+- **Screen sizes & layout** - Wisp was originally designed specifically for the **iKKO Mind One Pro** (`1080×1240`), so some layouts and proportions are still being adapted to fit other phone aspect ratios cleanly.
+- **Queue & Lyrics pages** - Both pages are functional and work well, but their design and polish are still under construction.
+- **Performance & animations** - Occasional frame drops or micro-stutters can still happen on some screens and transitions, especially when loading online content.
+- **Online sources & metadata** - Rare matching, artwork, or loading quirks can occur depending on the online source.
+- **Automix** - Beat-grid detection and transition timing are still being refined on certain tracks.
+- **Polish & placeholders** - A few UI elements, edge cases, and visual details are still work-in-progress.
+
+Bug reports and feedback are welcome in [Issues](https://github.com/dooorians/wisp-player/issues).
+
 ## Data Sources
 
 Recommendations, home rows, and mixes rely on third-party services. Many thanks to them:
