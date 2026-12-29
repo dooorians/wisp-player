@@ -1,0 +1,133 @@
+package com.ikko.aura.ui.screens.album
+
+import com.ikko.aura.ui.components.WindowKind
+import com.ikko.aura.ui.components.WindowStart
+import com.ikko.aura.ui.components.listTopBlur
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.material3.MaterialTheme
+import com.ikko.aura.ui.components.heroAnchor
+import com.ikko.aura.ui.components.heroRipple
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavHostController
+import com.ikko.aura.i18n.t
+import com.ikko.aura.navigation.AuraDestination
+import com.ikko.aura.navigation.route
+import com.ikko.aura.ui.components.AlbumArt
+import com.ikko.aura.ui.components.GradientScreenScaffold
+import com.ikko.aura.ui.components.SquircleCard
+import com.ikko.aura.ui.theme.AuraColors
+import com.ikko.aura.ui.theme.LocalPlayerPillHeight
+import com.ikko.aura.ui.components.PageHeader
+import com.ikko.aura.viewmodel.AlbumListViewModel
+
+@Composable
+fun AlbumListScreen(
+    mode: String,
+    navController: NavHostController,
+    playerViewModel: com.ikko.aura.viewmodel.PlayerViewModel,
+    albumListViewModel: AlbumListViewModel = hiltViewModel(),
+) {
+    val uiState by albumListViewModel.uiState.collectAsStateWithLifecycle()
+
+    val tracksOf = com.ikko.aura.viewmodel.rememberAlbumTracks()
+    com.ikko.aura.ui.components.MediaContextHost(navController = navController, playerViewModel = playerViewModel) { menu ->
+    GradientScreenScaffold {
+        PageHeader(title = uiState.title)
+
+        if (uiState.albums.isEmpty()) {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Text(
+                    text = t("Rien à afficher ici pour l'instant", "Nothing here yet"),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = AuraColors.TextSecondary,
+                )
+            }
+        } else {
+            val gridState = androidx.compose.foundation.lazy.grid.rememberLazyGridState()
+            LazyVerticalGrid(
+                state = gridState,
+                columns = GridCells.Fixed(2),
+                modifier = Modifier.fillMaxSize().weight(1f).listTopBlur(gridState),
+                contentPadding = PaddingValues(start = 12.dp, end = 12.dp, bottom = LocalPlayerPillHeight.current + 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+                flingBehavior = com.ikko.aura.ui.components.rememberGlideFling(),
+            ) {
+                items(uiState.albums, key = { it.id }, contentType = { "album" }) { album ->
+                    val hero = com.ikko.aura.ui.components.LocalHero.current
+                    val tripKey = "album:${album.id}"
+                    val coverAnchor = androidx.compose.runtime.remember { com.ikko.aura.ui.components.HeroAnchor() }
+                    val titleAnchor = androidx.compose.runtime.remember { com.ikko.aura.ui.components.HeroAnchor() }
+                    val subAnchor = androidx.compose.runtime.remember { com.ikko.aura.ui.components.HeroAnchor() }
+                    val tripDensity = androidx.compose.ui.platform.LocalDensity.current
+                    val titleStyle = MaterialTheme.typography.titleMedium
+                    val subStyle = MaterialTheme.typography.bodyMedium
+                    Column(Modifier.heroRipple(tripKey).warmsAlbumPage(album)) {
+                        SquircleCard(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .aspectRatio(1f),
+                            windowKey = tripKey,
+                            windowAnchor = coverAnchor,
+                            onClick = {
+                                if (hero.begin(
+                                        key = tripKey, uri = album.artworkUri, cacheKey = album.id.toString(), cover = coverAnchor,
+                                        radiusPx = with(tripDensity) { 8.dp.toPx() },
+                                        title = titleAnchor to com.ikko.aura.ui.components.HeroText(com.ikko.aura.reco.TrackCredits.withoutPerformer(album.title), androidx.compose.ui.geometry.Rect.Zero, titleStyle, androidx.compose.ui.graphics.Color.White),
+                                        sub = subAnchor to com.ikko.aura.ui.components.HeroText(com.ikko.aura.reco.TrackCredits.shownArtist(album.artist), androidx.compose.ui.geometry.Rect.Zero, subStyle, androidx.compose.ui.graphics.Color.White),
+                                        sizeDp = 180.dp, anyOfKind = album.remoteId != null,
+                                        window = WindowStart(WindowKind.Cover, with(tripDensity) { 180.dp.toPx().toInt() }, album.artworkUri, album.id.toString()),
+                                    )
+                                ) navController.navigate(album.route())
+                            },
+                            onLongClick = { menu.show(com.ikko.aura.ui.components.LibraryContextTarget.AlbumTarget(album, tracksOf(album.id))) },
+                        ) {
+                            AlbumArt(
+                                uri = album.artworkUri,
+                                contentDescription = album.title,
+                                modifier = Modifier.fillMaxSize(),
+                                targetSizeDp = 180.dp,
+                                cacheKey = album.id.toString(),
+                            )
+                        }
+                        Text(
+                            text = com.ikko.aura.reco.TrackCredits.withoutPerformer(album.title),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = AuraColors.TextPrimary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(top = 8.dp).heroAnchor(tripKey, titleAnchor, com.ikko.aura.ui.components.HeroState.ROLE_TITLE),
+                        )
+                        Text(
+                            text = com.ikko.aura.reco.TrackCredits.shownArtist(album.artist),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = AuraColors.TextSecondary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.heroAnchor(tripKey, subAnchor, com.ikko.aura.ui.components.HeroState.ROLE_SUB),
+                        )
+                    }
+                }
+            }
+        }
+    }
+    }
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="icon_3d_amethyste">Améthyste 3D</string>
+    <string name="icon_3d_indigo">Indigo 3D</string>
+    <string name="icon_3d_bleu_nuit">Bleu nuit 3D</string>
+    <string name="icon_3d_sarcelle">Sarcelle 3D</string>
+    <string name="icon_3d_emeraude">Émeraude 3D</string>
+    <string name="icon_3d_ambre">Ambre 3D</string>
+    <string name="icon_3d_bordeaux">Bordeaux 3D</string>
+    <string name="icon_3d_prune">Prune 3D</string>
+    <string name="icon_3d_graphite">Graphite 3D</string>
+    <string name="icon_flat_amethyste">Améthyste Flat</string>
+    <string name="icon_flat_indigo">Indigo Flat</string>
+    <string name="icon_flat_bleu_nuit">Bleu nuit Flat</string>
+    <string name="icon_flat_sarcelle">Sarcelle Flat</string>
+    <string name="icon_flat_emeraude">Émeraude Flat</string>
+    <string name="icon_flat_ambre">Ambre Flat</string>
+    <string name="icon_flat_bordeaux">Bordeaux Flat</string>
+    <string name="icon_flat_prune">Prune Flat</string>
+    <string name="icon_flat_graphite">Graphite Flat</string>
+</resources>

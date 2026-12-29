@@ -1,0 +1,10 @@
+<!-- « Lire ensuite » : le titre passe devant la liste. Dessiné dans le trait de ic_cu_list_bullet, qui, elle, dit « à la fin de la file ». -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <path
+        android:pathData="M40 74Q40 54 58 63L170 119Q186 127 170 135L58 191Q40 200 40 180ZM242 144Q225 144 225 127Q225 110 242 110H454Q472 110 472 127Q472 144 454 144ZM58 275Q40 275 40 258Q40 241 58 241H454Q472 241 472 258Q472 275 454 275ZM58 405Q40 405 40 388Q40 371 58 371H454Q472 371 472 388Q472 405 454 405Z"
+        android:fillColor="#FF000000"/>
+</vector>

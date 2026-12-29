@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Wisp</string>
+    <string name="notification_channel_playback">Lecture</string>
+    <string name="shortcut_search">Recherche</string>
+    <string name="shortcut_shuffle">Aléatoire</string>
+    <string name="shortcut_favorites">Favoris</string>
+    <string name="shortcut_stats">Statistiques</string>
+    <string name="widget_not_playing">Aucune lecture</string>
+    <string name="widget_prev">Précédent</string>
+    <string name="widget_play_pause">Lecture / Pause</string>
+    <string name="widget_next">Suivant</string>
+</resources>
